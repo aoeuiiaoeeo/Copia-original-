@@ -1,0 +1,756 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root {
+  --surface-page: #f5f2fc;
+  --surface-card: rgba(255, 255, 255, 0.88);
+  --surface-subtle: rgba(244, 240, 253, 0.84);
+  --border-hairline: rgba(196, 181, 253, 0.48);
+  --ink-primary: #181329;
+  --ink-secondary: #3c3457;
+  --accent-primary: #7c3aed;
+  --accent-soft: #f5f3ff;
+  --aurora-bg:
+    radial-gradient(ellipse 68% 48% at 10% 0%, rgba(196, 181, 253, 0.28), transparent 62%),
+    radial-gradient(ellipse 56% 44% at 92% 6%, rgba(165, 243, 252, 0.22), transparent 58%),
+    radial-gradient(ellipse 52% 42% at 85% 96%, rgba(251, 207, 232, 0.18), transparent 60%),
+    radial-gradient(ellipse 46% 38% at 12% 88%, rgba(167, 243, 208, 0.16), transparent 60%),
+    #f5f2fc;
+}
+
+.dark {
+  --surface-page: #0a0714;
+  --surface-card: rgba(19, 14, 36, 0.82);
+  --surface-subtle: rgba(26, 19, 48, 0.84);
+  --border-hairline: rgba(167, 139, 250, 0.22);
+  --ink-primary: #f6f3ff;
+  --ink-secondary: #cec5e8;
+  --accent-primary: #a78bfa;
+  --accent-soft: rgba(42, 26, 78, 0.65);
+  --aurora-bg:
+    radial-gradient(ellipse 68% 52% at 14% 0%, rgba(109, 40, 217, 0.22), transparent 60%),
+    radial-gradient(ellipse 54% 46% at 88% 8%, rgba(30, 64, 175, 0.22), transparent 58%),
+    radial-gradient(ellipse 48% 42% at 82% 90%, rgba(190, 24, 93, 0.12), transparent 58%),
+    radial-gradient(ellipse 44% 38% at 12% 88%, rgba(14, 116, 144, 0.12), transparent 60%),
+    #0a0714;
+}
+
+body {
+  font-family: 'Plus Jakarta Sans', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  font-weight: 500;
+  line-height: 1.6;
+  background-color: var(--surface-page);
+  background-image: var(--aurora-bg);
+  background-attachment: fixed;
+  color: var(--ink-primary);
+  margin: 0;
+  padding: 0;
+  overflow-x: hidden;
+  -webkit-font-smoothing: auto;
+  text-rendering: optimizeLegibility;
+}
+
+/* ==================== CONTENT TEXT LEGIBILITY (EXCLUDES SVG FRETBOARDS & STAVES) ==================== */
+:where(.book-stage, main, aside) :where(p, li, td, dd, dt, blockquote, figcaption, label, small, .text-xs, .text-sm, .text-base) {
+  font-weight: 500;
+}
+
+.book-stage .font-normal,
+main .font-normal,
+aside .font-normal {
+  font-weight: 500;
+}
+
+.book-stage strong,
+.book-stage b,
+main strong,
+main b {
+  font-weight: 700;
+}
+
+:root:not(.dark) :where(.book-stage, main, aside) :is(.text-slate-600, .text-stone-600) {
+  color: #352d4f;
+}
+
+:root:not(.dark) :where(.book-stage, main, aside) :is(.text-slate-500, .text-stone-500) {
+  color: #453c63;
+}
+
+.lesson-card[id],
+[id^="sec-"] {
+  scroll-margin-top: 88px;
+}
+
+.font-display {
+  font-family: 'Fraunces', Georgia, serif;
+}
+
+.font-mono-tab {
+  font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-variant-numeric: tabular-nums;
+}
+
+/* ==================== BOOK STAGE EDITORIAL CARDS & GRIDS ==================== */
+.lesson-card {
+  background: var(--surface-card);
+  border: 1px solid var(--border-hairline);
+  border-radius: 24px;
+  padding: 1.75rem 2rem;
+  margin-bottom: 1.5rem;
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  box-shadow:
+    0 12px 34px -16px rgba(109, 40, 217, 0.14),
+    inset 0 1px 0 rgba(255, 255, 255, 0.9);
+}
+
+.dark .lesson-card {
+  box-shadow:
+    0 20px 48px -18px rgba(0, 0, 0, 0.72),
+    inset 0 1px 0 rgba(255, 255, 255, 0.06);
+}
+
+@media (max-width: 640px) {
+  .lesson-card {
+    border-radius: 20px;
+    padding: 1.25rem 1rem;
+  }
+}
+
+/* Diagram containers without heavy inner boxes */
+.diagram-box {
+  background: transparent;
+  border: none;
+  box-shadow: none;
+  padding: 0.25rem 0.15rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  break-inside: avoid;
+  page-break-inside: avoid;
+}
+
+.diagram-box svg {
+  width: 100%;
+  max-width: 310px;
+  height: auto;
+  display: block;
+}
+
+/* Parte I: 3 top + 2 centered bottom */
+.formulas-grid {
+  display: grid;
+  grid-template-columns: repeat(1, minmax(0, 1fr));
+  gap: 1.25rem 1rem;
+  align-items: start;
+}
+
+@media (min-width: 640px) {
+  .formulas-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 768px) {
+  .formulas-grid {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+  }
+  .formulas-grid > .diagram-box:nth-child(1) { grid-column: 1 / span 2; }
+  .formulas-grid > .diagram-box:nth-child(2) { grid-column: 3 / span 2; }
+  .formulas-grid > .diagram-box:nth-child(3) { grid-column: 5 / span 2; }
+  .formulas-grid > .diagram-box:nth-child(4) { grid-column: 2 / span 2; }
+  .formulas-grid > .diagram-box:nth-child(5) { grid-column: 4 / span 2; }
+}
+
+/* Parte II: Latarski 3 columns (Chord -> Arpeggio -> Scale) */
+.latarski-row {
+  display: grid;
+  grid-template-columns: repeat(1, minmax(0, 1fr));
+  gap: 1.25rem;
+  padding: 1rem 0;
+  border-bottom: 1px dashed var(--border-hairline);
+  align-items: start;
+  break-inside: avoid;
+  page-break-inside: avoid;
+}
+
+.latarski-row:last-child {
+  border-bottom: none;
+}
+
+@media (min-width: 768px) {
+  .latarski-row {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+.latarski-row .diagram-box svg {
+  max-width: 290px;
+}
+
+/* Parte III: Chord Library Grids */
+.chords-grid-2 {
+  display: grid;
+  grid-template-columns: repeat(1, minmax(0, 1fr));
+  gap: 1.25rem 1rem;
+  align-items: start;
+}
+@media (min-width: 640px) {
+  .chords-grid-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+.chords-grid-3 {
+  display: grid;
+  grid-template-columns: repeat(1, minmax(0, 1fr));
+  gap: 1.25rem 1rem;
+  align-items: start;
+}
+@media (min-width: 640px) {
+  .chords-grid-3 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (min-width: 1024px) {
+  .chords-grid-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+
+.chords-grid-4 {
+  display: grid;
+  grid-template-columns: repeat(1, minmax(0, 1fr));
+  gap: 1.25rem 0.75rem;
+  align-items: start;
+}
+@media (min-width: 640px) {
+  .chords-grid-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (min-width: 1024px) {
+  .chords-grid-4 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+@media (min-width: 1280px) {
+  .chords-grid-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+}
+
+.chords-grid-4 .diagram-box svg,
+.chords-grid-3 .diagram-box svg {
+  max-width: 270px;
+}
+
+/* Staff, TAB, Fretboard & Piano Containers */
+.staff-container {
+  width: 100%;
+  overflow-x: auto;
+  padding: 0.25rem 0;
+}
+
+.staff-container svg {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+.tab-block {
+  background: var(--surface-subtle);
+  border: 1px solid var(--border-hairline);
+  border-radius: 10px;
+  padding: 0.75rem 1rem;
+  overflow-x: auto;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 12.5px;
+  line-height: 1.45;
+  color: var(--ink-primary);
+  white-space: pre;
+}
+
+.tab-svg-wrap {
+  width: 100%;
+  overflow-x: auto;
+  background: var(--surface-subtle);
+  border: 1px solid var(--border-hairline);
+  border-radius: 12px;
+  padding: 0.65rem 0.85rem;
+}
+
+.tab-svg-wrap svg {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+.fretboard-full-wrap {
+  width: 100%;
+  overflow-x: auto;
+  padding: 0.75rem 0.5rem;
+}
+
+.fretboard-full-wrap svg {
+  min-width: 1040px;
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.fretboard-full-wrap.fretboard-compact svg {
+  min-width: 760px;
+}
+
+.fb-note-hit {
+  transition: opacity 0.12s ease, filter 0.12s ease;
+}
+
+.fb-note-hit:hover {
+  filter: brightness(1.12);
+}
+
+.piano-wrap {
+  width: 100%;
+  overflow-x: auto;
+  padding: 0.35rem 0;
+}
+
+.piano-wrap svg {
+  display: block;
+  max-width: 100%;
+  height: auto;
+  margin: 0 auto;
+}
+
+.piano-full-wrap {
+  width: 100%;
+  overflow-x: auto;
+  padding: 0.75rem 0.5rem;
+}
+
+.piano-full-wrap svg {
+  min-width: 1240px;
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.piano-inversions-grid {
+  display: grid;
+  grid-template-columns: repeat(1, minmax(0, 1fr));
+  gap: 1rem;
+}
+
+@media (min-width: 768px) {
+  .piano-inversions-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.piano-guide-block {
+  background: var(--surface-subtle);
+  border: 1px solid var(--border-hairline);
+  border-radius: 14px;
+  padding: 0.75rem 1rem;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 12.5px;
+  line-height: 1.6;
+  color: var(--ink-primary);
+  overflow-x: auto;
+}
+
+.harmonica-wrap {
+  width: 100%;
+  overflow-x: auto;
+  padding: 0.35rem 0;
+}
+
+.harmonica-wrap svg {
+  display: block;
+  max-width: 100%;
+  height: auto;
+  margin: 0 auto;
+}
+
+.harmonica-cell-hit {
+  transition: opacity 0.12s ease, filter 0.12s ease;
+}
+
+.harmonica-cell-hit:hover {
+  filter: brightness(1.14);
+}
+
+.part-hidden {
+  display: none !important;
+}
+
+.avoid-break {
+  break-inside: avoid;
+  page-break-inside: avoid;
+}
+
+/* ==================== LIVE METRONOME & SONGSTERR TAB HIGHLIGHTING ==================== */
+.tab-col .tab-beat-hl {
+  opacity: 0;
+  transition: opacity 0.05s ease;
+}
+.tab-col .tab-playhead {
+  opacity: 0;
+  transition: opacity 0.05s ease;
+  pointer-events: none;
+}
+.tab-col.tab-col-active .tab-beat-hl {
+  opacity: 1;
+}
+.tab-col.tab-col-active .tab-playhead {
+  opacity: 0.92;
+}
+.tab-col.tab-col-active .tab-fret-num {
+  fill: #ffffff !important;
+}
+.tab-col:hover .tab-fret-num {
+  filter: brightness(1.18);
+}
+
+.piano-step {
+  display: inline-block;
+  padding: 1px 7px;
+  border-radius: 8px;
+  transition: background-color 0.06s ease, color 0.06s ease;
+}
+.piano-step:hover {
+  background-color: rgba(124, 58, 237, 0.16);
+}
+.piano-step.piano-step-active {
+  background-color: #7c3aed !important;
+  color: #ffffff !important;
+  font-weight: 800;
+}
+
+.piano-key-active circle,
+[data-harmonica-midi].piano-key-active rect {
+  fill: #e11d48 !important;
+  stroke: #fbcfe8 !important;
+  stroke-width: 2.8px !important;
+}
+.piano-key-active text,
+[data-harmonica-midi].piano-key-active text {
+  fill: #ffffff !important;
+}
+
+.metro-synced-btn {
+  background-color: #059669 !important;
+  border-color: #059669 !important;
+  color: #ffffff !important;
+  box-shadow: 0 0 0 2px rgba(16, 185, 129, 0.35);
+}
+
+.songsterr-playing-btn {
+  background-color: #e11d48 !important;
+  color: #ffffff !important;
+  box-shadow: 0 0 0 2px rgba(244, 63, 94, 0.35);
+}
+
+/* ==================== UNIFIED EXERCISE CARD SHELL (PARTS I–IX & PART X) ==================== */
+.book-stage [data-sync-scope] {
+  background: var(--surface-card);
+  border: 1px solid var(--border-hairline);
+  border-style: solid;
+  border-radius: 18px;
+  padding: 1rem 1.25rem;
+  margin-bottom: 1.15rem;
+  transition: border-color 0.15s ease;
+}
+
+.book-stage [data-sync-scope]:last-child {
+  margin-bottom: 0;
+}
+
+.book-stage [data-sync-scope] .songsterr-bar {
+  padding-top: 0.25rem;
+}
+
+.dark .book-stage [data-sync-scope] {
+  background: rgba(22, 16, 44, 0.78);
+  border-color: rgba(167, 139, 250, 0.22);
+}
+
+.dark .book-stage .songsterr-bar .bg-amber-100 {
+  background-color: rgba(109, 40, 217, 0.28);
+  border-color: rgba(167, 139, 250, 0.45);
+  color: #ddd6fe;
+}
+
+.dark .book-stage .songsterr-bar .bg-white {
+  background-color: rgba(27, 20, 52, 0.88);
+  border-color: rgba(167, 139, 250, 0.26);
+  color: #e2dcf8;
+}
+
+.dark .book-stage .songsterr-bar .bg-amber-600 {
+  background-color: #7c3aed;
+  color: #ffffff;
+}
+
+.dark .book-stage .songsterr-bar .bg-slate-900 {
+  background-color: #7c3aed;
+  color: #ffffff;
+}
+
+@media (max-width: 640px) {
+  .book-stage [data-sync-scope] {
+    padding: 0.85rem 0.9rem;
+  }
+}
+
+/* ==================== PART IX: CHORD ORBITS RING ==================== */
+.orbit-ring-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.9rem;
+  align-items: center;
+}
+
+.orbit-hub {
+  grid-column: 1 / -1;
+  order: -1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 1rem;
+  border-radius: 9999px;
+  border: 2px solid #7c3aed;
+  background: rgba(245, 243, 255, 0.95);
+  color: #4c1d95;
+  max-width: 240px;
+  margin: 0 auto;
+  box-shadow: 0 10px 28px -12px rgba(124, 58, 237, 0.28);
+}
+
+.dark .orbit-hub {
+  background: rgba(42, 26, 78, 0.82);
+  border-color: #a78bfa;
+  color: #e9d5ff;
+  box-shadow: 0 0 32px rgba(139, 92, 246, 0.26);
+}
+
+@media (min-width: 1024px) {
+  .orbit-ring-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1.15rem;
+    padding: 1rem;
+    border-radius: 24px;
+    border: 1px dashed var(--border-hairline);
+  }
+  .orbit-hub {
+    grid-column: 2;
+    grid-row: 2;
+    order: 0;
+    width: 210px;
+    height: 210px;
+    margin: auto;
+  }
+  .orbit-slot-0 { grid-column: 2; grid-row: 1; }
+  .orbit-slot-1 { grid-column: 3; grid-row: 1; }
+  .orbit-slot-2 { grid-column: 3; grid-row: 2; }
+  .orbit-slot-3 { grid-column: 3; grid-row: 3; }
+  .orbit-slot-4 { grid-column: 2; grid-row: 3; }
+  .orbit-slot-5 { grid-column: 1; grid-row: 3; }
+  .orbit-slot-6 { grid-column: 1; grid-row: 2; }
+  .orbit-slot-7 { grid-column: 1; grid-row: 1; }
+}
+
+/* ==================== SCOPED LIGHT & DARK HARMONIZATION FOR BOOK CONTENT ==================== */
+/* Soft hairline lavender borders on light cards inside extracted book modules */
+.book-stage .border-slate-200,
+.book-stage .border-slate-300 {
+  border-color: rgba(196, 181, 253, 0.42);
+}
+
+.book-stage .bg-slate-50 {
+  background-color: rgba(246, 243, 254, 0.72);
+}
+
+.book-stage .bg-amber-50,
+.book-stage .bg-amber-50\/70 {
+  background-color: rgba(255, 251, 235, 0.92);
+}
+
+/* Nocturnal obsidian-purple glassmorphism for extracted book HTML modules (Parts I-III & V-IX) */
+.dark .book-stage .bg-white {
+  background-color: rgba(22, 16, 44, 0.76);
+}
+.dark .book-stage .bg-slate-50,
+.dark .book-stage .bg-slate-100 {
+  background-color: rgba(27, 20, 52, 0.78);
+}
+.dark .book-stage .bg-slate-200 {
+  background-color: rgba(42, 31, 78, 0.75);
+}
+/* Callout boxes in dark mode: deep violet glass + warm amber-gold hairline border & text */
+.dark .book-stage .bg-amber-50,
+.dark .book-stage .bg-amber-50\/70 {
+  background-color: rgba(40, 24, 78, 0.66);
+}
+.dark .book-stage .bg-emerald-50 {
+  background-color: rgba(16, 46, 42, 0.65);
+}
+.dark .book-stage .bg-blue-50 {
+  background-color: rgba(24, 34, 74, 0.68);
+}
+.dark .book-stage .border-slate-200,
+.dark .book-stage .border-slate-300 {
+  border-color: rgba(167, 139, 250, 0.22);
+}
+.dark .book-stage .border-amber-200,
+.dark .book-stage .border-amber-300 {
+  border-color: rgba(245, 158, 11, 0.42);
+}
+.dark .book-stage .text-slate-900,
+.dark .book-stage .text-slate-800 {
+  color: #f8f5ff;
+}
+.dark .book-stage .text-slate-700,
+.dark :where(main, aside) :is(.dark\:text-slate-300, .dark\:text-slate-200, .dark\:text-stone-300) {
+  color: #eae4fa;
+}
+.dark .book-stage .text-slate-600,
+.dark .book-stage .text-slate-500,
+.dark :where(main, aside) :is(.dark\:text-slate-400, .dark\:text-slate-500, .dark\:text-stone-400, .dark\:text-stone-500) {
+  color: #cfc6ea;
+}
+/* Soft lavender-violet kickers & block headings on dark cards; warm gold scoped to callout cards */
+.dark .book-stage .text-amber-900,
+.dark .book-stage .text-amber-800,
+.dark .book-stage .text-amber-700 {
+  color: #c4b5fd;
+}
+.dark .book-stage .border-amber-700,
+.dark .book-stage .border-amber-600 {
+  border-color: rgba(167, 139, 250, 0.32);
+}
+.dark .book-stage .bg-amber-50,
+.dark .book-stage .bg-amber-50\/70 {
+  color: #f7c96e;
+}
+.dark .book-stage .bg-amber-50 .text-amber-900,
+.dark .book-stage .bg-amber-50 .text-amber-800,
+.dark .book-stage .bg-amber-50 .text-amber-700,
+.dark .book-stage .bg-amber-50 strong,
+.dark .book-stage .bg-amber-50\/70 .text-amber-900,
+.dark .book-stage .bg-amber-50\/70 .text-amber-800,
+.dark .book-stage .bg-amber-50\/70 strong {
+  color: #fde09b;
+}
+.dark .book-stage .bg-amber-700,
+.dark .book-stage .bg-amber-600 {
+  background-color: #7c3aed;
+  border-color: rgba(167, 139, 250, 0.6);
+  color: #ffffff;
+}
+.dark .book-stage select,
+.dark .book-stage input[type="text"],
+.dark .book-stage input[type="search"] {
+  background-color: rgba(24, 17, 46, 0.92);
+  color: #f6f3ff;
+  border-color: rgba(167, 139, 250, 0.28);
+}
+.dark .book-stage table thead tr {
+  background-color: rgba(31, 22, 60, 0.9);
+  color: #f6f3ff;
+}
+.dark .book-stage table th,
+.dark .book-stage table td {
+  border-color: rgba(167, 139, 250, 0.18);
+}
+.dark .book-stage code {
+  color: #ddd6fe;
+}
+
+/* Harmonize React parts IV & X–XIV dark surfaces and amber accents with the obsidian-purple theme */
+.dark main .bg-slate-950 {
+  background-color: rgba(19, 14, 36, 0.86);
+}
+.dark main .bg-slate-900,
+.dark main .bg-slate-900\/70,
+.dark main .bg-slate-900\/60,
+.dark main .bg-slate-900\/80 {
+  background-color: rgba(25, 18, 48, 0.82);
+}
+.dark main .border-slate-800,
+.dark main .border-slate-700 {
+  border-color: rgba(167, 139, 250, 0.22);
+}
+.dark main .bg-amber-950\/30,
+.dark main .bg-amber-950\/40,
+.dark main .bg-amber-950\/50 {
+  background-color: rgba(40, 24, 78, 0.64);
+}
+.dark main .border-amber-800\/50,
+.dark main .border-amber-800\/60,
+.dark main .border-amber-700\/50 {
+  border-color: rgba(245, 158, 11, 0.4);
+}
+.dark main .bg-amber-600,
+.dark main .bg-amber-500 {
+  background-color: #7c3aed;
+  border-color: rgba(167, 139, 250, 0.55);
+  color: #ffffff;
+}
+.dark main .bg-amber-600:hover,
+.dark main .bg-amber-500:hover {
+  background-color: #6d28d9;
+}
+.dark main .text-amber-400,
+.dark main .text-amber-500 {
+  color: #c4b5fd;
+}
+.dark main .bg-amber-950\/30 .text-amber-400,
+.dark main .bg-amber-950\/40 .text-amber-400,
+.dark main .bg-amber-950\/50 .text-amber-400,
+.dark main .bg-amber-950\/30 .text-amber-300,
+.dark main .bg-amber-950\/40 .text-amber-300 {
+  color: #f7c96e;
+}
+
+/* Strip raw thick border-l-4 inside extracted book covers for cleaner hairline editorial look */
+.book-stage .border-l-4 {
+  border-left-width: 2px;
+  border-left-color: var(--accent-primary);
+}
+
+/* ==================== PRINT / PDF EXPORT ==================== */
+@media print {
+  @page {
+    size: A4 portrait;
+    margin: 12mm;
+  }
+
+  .no-print {
+    display: none !important;
+  }
+
+  .print-only {
+    display: flex !important;
+  }
+
+  body,
+  .dark {
+    background: #ffffff !important;
+    color: #0f172a !important;
+  }
+
+  .lesson-card {
+    border: none !important;
+    box-shadow: none !important;
+    padding: 0 !important;
+    margin-bottom: 1.5rem !important;
+    background: #ffffff !important;
+    page-break-after: always;
+    break-after: page;
+  }
+
+  .lesson-card:last-child {
+    page-break-after: auto;
+    break-after: auto;
+  }
+
+  .fretboard-full-wrap svg,
+  .piano-full-wrap svg {
+    min-width: 0 !important;
+    width: 100% !important;
+  }
+}
